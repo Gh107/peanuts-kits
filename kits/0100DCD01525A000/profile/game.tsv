@@ -1,0 +1,38 @@
+# Persona 3 Portable (Atlus's remaster engine with CRI middleware on NVN, SDK 14.3.0), 1.0.2.
+# The memory rows are the survey's guess (peanuts-docs/reference/game-profile.md), not measured on a device yet.
+
+# ---- Identity ----
+title_id	0100DCD01525A000
+program_id	0100DCD01525A000
+
+# ---- App ----
+name	Persona 3 Portable
+ipa	Persona3Portable.ipa
+app_category	public.app-category.role-playing-games
+pad_layout	full
+
+# ---- Versions ----
+build	v131072	1.0.2	main=4725d4306cfadaf3a3d3fe7c3671dafc	subsdk0=c781dd63daf0ddcdb9975da50a198f93	sdk=2aef2cffb104ee7c9e212fd2f4c731e9
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from; subsdk0 is Nintendo's movie library (NintendoSDK_movie 14.3.0)
+modules	main subsdk0 sdk
+romfs_marker	data/umd0.cpk
+zip_store	.cpk:.metallib
+
+# ---- Memory ----
+# guess: main sets a heap of at most the pool less 64 MB less 148 MB of bss (counted as used memory), a 3328 MB heap region
+mem_reserve	0x100000000
+# guess
+mem_alias	0x10000000
+# the NPDM declares 0 MB of system resource
+sys_resource	0x0
+# the NPDM declares a 39-bit address space
+address_space	39
+
+# ---- Shader split ----
+# every shader is a BNSH entry of sysdat.cpk
+shader_groups	/sysdat.cpk/=sysdat
+shader_note	Persona 3 Portable shaders
