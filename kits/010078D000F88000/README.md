@@ -6,8 +6,8 @@ Version 1.27.00, SDK 10.4.1, NVN, with Havok and CRI middleware (CRIWARE). Modul
 
 ## Status
 
-Boots to the title screen, the menus and character creation on one phone, with two app changes that Peanuts Native `dev` a046ee3ef does not have.
-No battle has been played.
+Work in progress. Character creation, the hub and the first battles play on one phone, with two app changes that Peanuts Native `dev` a046ee3ef
+does not have. Nothing past the start of the game has been played.
 
 - **EMZ files:** without a reader the build stops with these tables, because 4,051 of the 8,014 shaders are not found (Shaders).
 - **Friends presence:** the game aborts (Result `0x2a2`, `main+0x9499c8`) when `nn::friends::UserPresence` `Initialize` or `Commit` fails, and
@@ -15,9 +15,10 @@ No battle has been played.
 
 ## Tested on
 
-- vivo iPA2693 (SM8850, Adreno 840, 16 GB), Android 17, Turnip Gen8 patched V41, 2026-12-23, a046ee3ef with both app changes: title screen, menus
-  and character creation in a run of more than two minutes with a controller, no crash. About 59 fps on the title screen, 30 fps after it (the game
-  sets present interval 2), GPU 4 to 7 ms a frame. Saves were written, not loaded again.
+- vivo iPA2693 (SM8850, Adreno 840, 16 GB), Android 17, Turnip Gen8 patched V41, 2026-12-23, a046ee3ef with both app changes: title screen, menus,
+  character creation, the hub and tutorial battles in two runs of about 9 and 13 minutes with a controller, no crash. About 59 fps on the title
+  screen, 30 fps after it (the game sets present interval 2), GPU 4 to 10 ms a frame. Dialogue shows, and a save loaded after a restart. Memory
+  footprint up to 2.8 GB.
 - On a Windows PC, with Peanuts Native `dev` a046ee3ef: the rewriter finished the four modules with no `[RED]` line.
 - On the same PC, with a046ee3ef and a local EMZ reader added to its `packer/shader_split.py`: the full pack
   (`scripts/pack_android.py`) finished. All 8,014 shaders translated: 11,495 SPIR-V modules, every one valid for
@@ -60,8 +61,9 @@ update and does not name the update's number: `v2686976` in `game.tsv` is the ne
 
 ## Open
 
-- Battles, the hub, memory peak, loading a save, sound and movies by ear and eye, online functions, and Qualcomm's own driver.
-- One `[RED]` line in the run: more than 1,024 shader-code pools live. No effect was seen.
+- Anything past the first battles, sound and movies by ear and eye, online functions, and Qualcomm's own driver.
+- A washed-out picture was the game's own brightness option, not the renderer.
+- One `[RED]` line in each run: more than 1,024 shader-code pools live. No effect was seen.
 - The dark outlines of characters look broken up in screenshots; not compared with a Switch.
 - The two app changes (Status), and the lowest app version this kit works with (`min_app` is the catalog's 0.2.3).
 - The frame rate: no key is set, so the game paces itself.
