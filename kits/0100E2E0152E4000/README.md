@@ -6,16 +6,16 @@ sound and movies. Modules `main`, `subsdk0` (the movie library, NintendoSDK_movi
 
 ## Status
 
-Work in progress. It boots, plays and saves at close to 60 fps on one phone with Turnip, in one session of 13 minutes, with some hitches
+Work in progress. It boots, plays and saves at close to 60 fps on one phone with Turnip, in one session of 27 minutes, with some hitches
 (Frame rate). The profile is still the survey's, and the `.pnk` itself has not been built on a device.
 
 ## Tested on
 
 - 2026-12-23, vivo iPA2693 (SM8850, Adreno 840, 16 GB, Android 17), Turnip "Gen8 patched V41" (Mesa 27.0.0-devel, git-da3f9ea9b1): one
-  session of 13 minutes, menus and loading included, with this profile built into a test app (Peanuts Native `dev` 1cce6793b) and a pack
+  session of 27 minutes, menus and loading included, with this profile built into a test app (Peanuts Native `dev` 1cce6793b) and a pack
   made on a PC. All add-ons were installed and the English translation was laid over the RomFS. The player reports that it works very well,
   with some stutter. The log has no `[RED]` line, no failed pipeline and no audio underrun. The game
-  wrote a save and an autosave; loading them was not checked.
+  wrote a save and autosaves; loading them was not checked.
 - On a Windows PC, with Peanuts Native `dev` d90eb7bf5: the full pack (`scripts/pack_android.py`) finished in 2,315 s. The three modules were
   rewritten with no `[RED]` line, and all 22,514 shaders translated: 27,632 SPIR-V modules, every one valid for
   `spirv-val --target-env vulkan1.3`, in a library of 180 MB. No add-on's own shaders are in it (Shaders).
@@ -47,18 +47,20 @@ its update.
 - `mem_reserve` and `mem_alias` are the survey's guess for Unreal, the 64 GB alias region that
   [Master Detective Archives: RAIN CODE](../0100149019460000/README.md) (the same engine generation) plays with. `sys_resource` and
   `address_space` are what the NPDM declares.
-- The app's footprint peaked at 2.8 GiB in the session. Whether it reached the Version 2 expansion was
+- The app's footprint peaked at 2.8 GiB in the session and had levelled off by its end. Whether it reached the Version 2 expansion was
   not noted.
 - The rewriter matched `FMallocBinned3`, Unreal's engine region, and the SDK's node area and region alignment cuts in this build.
 
 ## Frame rate
 
 - About 60 fps with no patch: the game sets a present interval of 1 itself, although `rhi.SyncInterval` is 2 in its device profile. The
-  session averaged 59.7 fps, 1 % low 41 fps, with the app's cap at 60. The game's speed was not measured against a clock.
-- Hitches: after the first minute 178 frames took more than 33.4 ms, not counting a return from the background. 54 of them moved
-  memory pools (5 ms or more, mostly at area loads; the longest frame was 1.8 s), 2 waited for new pipelines, and 107 name no clear cause,
-  mostly 33 to 50 ms. It was a first run, with no pipeline cache: 2,657 draws were skipped while their pipelines were made in the
-  background (longest wait 344 ms). A second run was not compared.
+  session averaged 59.6 fps, 1 % low 40 fps, with the app's cap at 60. The game's speed was not measured against a clock.
+- Hitches: after the first minute 527 frames took more than 33.4 ms, not counting a return from the background, 169 of them more than
+  50 ms. 159 moved memory pools (5 ms or more; the longest frame, 1.8 s, was the first area load), 3 waited for new pipelines, and 327 name
+  no clear cause, mostly 33 to 50 ms. They came more often later on: 14 a minute in the first 13 minutes, 25 a minute after. The log also
+  has the phone at thermal status 1 for most of the session, with its CPU clocks capped, and the GPU busier in the second half.
+- It was a first run, with no pipeline cache: 4,130 draws were skipped while their pipelines were made in the background (longest wait
+  344 ms). A start with the cache was not compared.
 
 ## Add-on content
 
@@ -78,7 +80,7 @@ ran with it, but whether the text shows in English was not noted. Checked on a P
 ## Open
 
 - Qualcomm's own driver, and any other device.
-- A longer session, a second run to see which hitches stay, and loading a save after a restart.
+- A second start, to see which hitches stay with the pipeline cache, and loading a save after a restart.
 - The Version 2 expansion in play, and its add-on's shaders (Shaders, above).
 - The `.pnk` itself, imported and built on a phone.
 - No smoke route (`smoke.tsv`) yet.
