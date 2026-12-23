@@ -27,6 +27,8 @@ zip_store	.cpk
 mem_reserve	0x100000000
 # guess
 mem_alias	0x10000000
+# the rewritten modules take 108 MB: with the default 64 MB the game asks for a heap the pool cannot hold and aborts at boot (seen on a phone)
+mem_used	0x7000000
 # the NPDM declares 0 MB of system resource
 sys_resource	0x0
 # the NPDM declares a 39-bit address space

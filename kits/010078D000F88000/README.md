@@ -6,12 +6,18 @@ Version 1.27.00, SDK 10.4.1, NVN, with Havok and CRI middleware (CRIWARE). Modul
 
 ## Status
 
-Not played yet: no device has run this profile. It needs an app that reads EMZ files. Peanuts Native `dev` a046ee3ef does not, and with these
-tables its build stops, because 4,051 of the 8,014 shaders are not found (Shaders).
+Boots to the title screen, the menus and character creation on one phone, with two app changes that Peanuts Native `dev` a046ee3ef does not have.
+No battle has been played.
+
+- **EMZ files:** without a reader the build stops with these tables, because 4,051 of the 8,014 shaders are not found (Shaders).
+- **Friends presence:** the game aborts (Result `0x2a2`, `main+0x9499c8`) when `nn::friends::UserPresence` `Initialize` or `Commit` fails, and
+  a046ee3ef fails both. The run below had them succeed and send nothing.
 
 ## Tested on
 
-- No phone.
+- vivo iPA2693 (SM8850, Adreno 840, 16 GB), Android 17, Turnip Gen8 patched V41, 2026-12-23, a046ee3ef with both app changes: title screen, menus
+  and character creation in a run of more than two minutes with a controller, no crash. About 59 fps on the title screen, 30 fps after it (the game
+  sets present interval 2), GPU 4 to 7 ms a frame. Saves were written, not loaded again.
 - On a Windows PC, with Peanuts Native `dev` a046ee3ef: the rewriter finished the four modules with no `[RED]` line.
 - On the same PC, with a046ee3ef and a local EMZ reader added to its `packer/shader_split.py`: the full pack
   (`scripts/pack_android.py`) finished. All 8,014 shaders translated: 11,495 SPIR-V modules, every one valid for
@@ -43,7 +49,9 @@ update and does not name the update's number: `v2686976` in `game.tsv` is the ne
 
 ## Memory
 
-`mem_reserve` and `mem_alias` are the survey's guess, a heap region of 3,328 MB; `mem_stack` and `app_pool` are the defaults. `sys_resource` and
+`mem_reserve` and `mem_alias` are the survey's guess, a heap region of 3,328 MB; `mem_stack` and `app_pool` are the defaults.
+`mem_used` is 112 MB: the rewritten modules take 108 MB, and with the default 64 MB `SetMemoryHeapSize` failed and the game aborted at boot. With it the heap is
+3.10 GB. `sys_resource` and
 `address_space` are what the NPDM declares.
 
 ## Graphics
@@ -52,10 +60,12 @@ update and does not name the update's number: `v2686976` in `game.tsv` is the ne
 
 ## Open
 
-- Everything on a device: boot, play, frame rate, memory peak, saves, sound, movies, online functions, on Turnip and on Qualcomm's own driver.
-- The EMZ reader in the app, and the lowest app version this kit works with (`min_app` is the catalog's 0.2.3).
+- Battles, the hub, memory peak, loading a save, sound and movies by ear and eye, online functions, and Qualcomm's own driver.
+- One `[RED]` line in the run: more than 1,024 shader-code pools live. No effect was seen.
+- The dark outlines of characters look broken up in screenshots; not compared with a Switch.
+- The two app changes (Status), and the lowest app version this kit works with (`min_app` is the catalog's 0.2.3).
 - The frame rate: no key is set, so the game paces itself.
 - The 79 add-ons of the dump in play.
 - The update's number (Builds).
 - The `.pnk` itself, imported and built on a phone.
-- No smoke route (`smoke.tsv`): it needs a device run.
+- No smoke route (`smoke.tsv`).
