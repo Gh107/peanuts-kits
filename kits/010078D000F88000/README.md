@@ -19,6 +19,8 @@ does not have. Nothing past the start of the game has been played.
   character creation, the hub and tutorial battles in two runs of about 9 and 13 minutes with a controller, no crash. About 59 fps on the title
   screen, 30 fps after it (the game sets present interval 2), GPU 4 to 10 ms a frame. Dialogue shows, and a save loaded after a restart. Memory
   footprint up to 2.8 GB.
+- The same phone, driver and app, 2026-12-24, from an empty save, about 12 minutes with the screen being recorded: title screen, character
+  creation, the hub and a tutorial battle, no crash. Input, video and log of this run are for the smoke route.
 - On a Windows PC, with Peanuts Native `dev` a046ee3ef: the rewriter finished the four modules with no `[RED]` line.
 - On the same PC, with a046ee3ef and a local EMZ reader added to its `packer/shader_split.py`: the full pack
   (`scripts/pack_android.py`) finished. All 8,014 shaders translated: 11,495 SPIR-V modules, every one valid for
@@ -58,6 +60,14 @@ update and does not name the update's number: `v2686976` in `game.tsv` is the ne
 ## Graphics
 
 `depth_mode zero`: `main` calls `nvnDeviceSetDepthMode` with near = 0 (`main+0x10d90a4`).
+
+## Stutter
+
+The player noticed much stutter. In the run of 2026-12-24 the log names 36 frames of 100 ms or more, up to 744 ms, and one of them made a
+pipeline (0.2 ms). The long ones looked at come at scene changes, with the GPU nearly idle and the game's own threads `0x101f` and `0x1019` busy:
+loading, not shader compilation. 401 pipelines of earlier runs were made before the game started; 56 more were made in play, 493 ms in all by the
+log's count. A phone without those keys makes them in play: in the first long run (2026-12-23) 7 of the 12 spans of 300 frames with a frame over
+100 ms also made pipelines. A prewarm seed would help with that part only.
 
 ## Open
 
