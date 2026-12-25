@@ -66,6 +66,7 @@ its update and does not say the update's number: `v1966080` is the newest update
 - The memory footprint rose from 700 MiB to 2,027 MiB, its highest at the end of the session. It grows during a match and falls a little when
   the next one loads; whether it levels off was not seen.
 - The `.pnk` itself, imported and built on a phone.
-- The prewarm seed: the 29 pipeline keys of the first session are linked in the kit's pull request. The smoke route was not run on a Mac.
+- The prewarm seed: 30 pipeline keys (29 of the first session, one of a later run) are linked in the kit's pull request.
+  The smoke route was not run on a Mac.
 - The add-on characters and costumes in play, and `pad_layout`, which is left at its default.
 - Local and online versus.
