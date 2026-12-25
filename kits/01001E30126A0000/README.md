@@ -24,6 +24,8 @@ loads after a restart (below).
 - 10 short audio underruns in the whole session. The host reports all 26 add-ons and the game opened the files of 22.
 - Saving: the game committed its save three times in the first minute and once more after the matches. After a restart it opened that save,
   and the player saw the progress carried over.
+- The smoke route (`profile/smoke.tsv`), played by the same test app from an empty save, twice: both save prompts, the title, and Free Training
+  as Arcueid against Ciel, where the presses hit the dummy. 60 fps, no `[RED]` line. The stage differed between runs.
 - On a Windows PC, with Peanuts Native 0523a3f1d: the full pack (`scripts/pack_android.py`) finished in 15 s. The three modules were
   rewritten with no `[RED]` line, all 79 shaders were translated, and all 88 SPIR-V modules are valid for
   `spirv-val --target-env vulkan1.3`.
@@ -64,6 +66,6 @@ its update and does not say the update's number: `v1966080` is the newest update
 - The memory footprint rose from 700 MiB to 2,027 MiB, its highest at the end of the session. It grows during a match and falls a little when
   the next one loads; whether it levels off was not seen.
 - The `.pnk` itself, imported and built on a phone.
-- The prewarm seed: the run's `vk_pipelines.keys` is kept outside the kit. No smoke route (`smoke.tsv`) was recorded.
+- The prewarm seed: the 29 pipeline keys of the first session are linked in the kit's pull request. The smoke route was not run on a Mac.
 - The add-on characters and costumes in play, and `pad_layout`, which is left at its default.
 - Local and online versus.
