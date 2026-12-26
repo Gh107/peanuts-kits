@@ -75,8 +75,9 @@ its update and does not say the update's number: `v1966080` is the newest update
 - The memory footprint rose from 700 MiB to 2,027 MiB in the first session and was still growing at the end, as it was on the motorola. It
   levelled off near 1.5 GiB in the 50-minute session, whose test APK had changes to the host's memory code.
 - The `.pnk` itself, imported on a phone: every run so far had the profile built into the app.
-- The prewarm seed, `seeds/vk_prewarm.bin`, from this kit: it holds 35 pipeline keys, all from Turnip (29 of the first session, one of a later run,
-  five of a 50-minute session on 2026-12-26). A first start with all 35 was not run (one with the first 30 was, on the motorola); keys from Qualcomm's own driver are missing.
+- The prewarm seed, `seeds/vk_prewarm.bin`, from this kit: it holds 37 pipeline keys: 35 from Turnip (29 of the first session, one of a later run,
+  five of a 50-minute session on 2026-12-26) and two from another key list of 2026-12-26 that came without a log, so its device and driver are
+  not known. A first start with all 37 was not run (one with the first 30 was, on the motorola); no key is known to be from Qualcomm's own driver.
 - The smoke route on a Mac.
 - The add-on characters and costumes in play, and `pad_layout`, which is left at its default.
 - Local and online versus.
